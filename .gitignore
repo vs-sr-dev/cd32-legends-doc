@@ -1,0 +1,9 @@
+_work/
+__pycache__/
+*.pyc
+*.iso
+*.cue
+*.wav
+*.bin
+*.png
+*.info
