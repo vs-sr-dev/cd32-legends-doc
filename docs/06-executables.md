@@ -42,7 +42,7 @@ and very deliberate set:
 
 | Call | Times | On |
 |---|---:|---|
-| `OldOpenLibrary` (-552) | 3 | exec |
+| `OpenLibrary` (-552) | 3 | exec |
 | `Open` (-30), `Read` (-42), `Seek` (-66), `Close` (-36) | 1 each | dos |
 | `OpenDevice` (-444), `DoIO` (-456), `SendIO` (-462), `AbortIO` (-480), `WaitIO` (-474) | 1-2 each | exec |
 | `OwnBlitter` / `DisownBlitter` / `WaitBlit` | 5 / 5 / 4 | graphics |

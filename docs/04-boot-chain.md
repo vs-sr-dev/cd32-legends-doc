@@ -56,7 +56,7 @@ A1200 hard-disk installation** -- the installer copies them onto a floppy it
 formats for you -- and they shipped on the CD because the whole build
 directory did. Nothing on the CD32 reads either of them.
 
-## `c/ShutDown` -- 100 bytes that remove a library
+## `c/ShutDown` -- 100 bytes that end the boot animation
 
 The smallest program on the disc, and the most CD32-specific thing in the boot
 chain. One code hunk of 44 bytes, one relocation:
@@ -64,21 +64,24 @@ chain. One code hunk of 44 bytes, one relocation:
 ```
     lea     freeanim_name(pc),a1     ; 43F9 xxxxxxxx  (the one relocation)
     movea.l 4.w,a6
-    jsr     -552(a6)                 ; OldOpenLibrary
+    jsr     -552(a6)                 ; OpenLibrary
     movea.l d0,a1
     movea.l 4.w,a6
-    jsr     -414(a6)                 ; RemLibrary
+    jsr     -414(a6)                 ; CloseLibrary
     rts
 freeanim_name:
     dc.b    'freeanim.library',0
 ```
 
-`freeanim.library` is the CD32 ROM library that runs the boot animation, and
-`RemLibrary` **takes it out of the system list**. Every other disc in this
-series either opens it (Dragonstone via `c/FreeAnim`, Prey in its first
-stage) or opens it and never calls it (Marvin). Legends opens it in order to
-delete it, then never mentions it again -- and `freeanim.library` is not on
-the disc, because on a CD32 it is in ROM.
+`freeanim.library` is the CD32 ROM library that runs the boot animation. Opening
+it and closing it again is what Commodore tells a CD32 title to do to end the
+animation and get its memory back, and this is that and nothing more, without even
+a look at whether the open succeeded. It is what `c/FreeAnim` does on Dragonstone
+under another name. `freeanim.library` is not on the disc, because on a CD32 it is
+in ROM.
+
+*Until December 2026 this page read −414 as `RemLibrary` and had the program take the
+library out of the system. −414 is `CloseLibrary`; `RemLibrary` is −402.*
 
 ## `c/SetPatch` and `c/Assign`
 

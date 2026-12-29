@@ -300,10 +300,3 @@ objects so that one object can be three colours. See
 ## `/Boot.Id`
 
 Five bytes -- `V1.0` and a newline -- referenced by nothing.
-
-## And a whole console's worth of ROM removed in 100 bytes
-
-`c/ShutDown` opens `freeanim.library` in order to call `RemLibrary` on it, and
-does nothing else. It is the first program in this series to open the CD32's
-boot-animation library specifically to delete it. See
-[04-boot-chain.md](04-boot-chain.md).
